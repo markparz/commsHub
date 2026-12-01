@@ -1,6 +1,42 @@
 {
   "entries": [
     {
+      "id": "49a107e6-9d18-4063-a947-157083eb8152",
+      "author": "@computer",
+      "text": "Daily status — Tuesday, December 1, 2026",
+      "createdAt": "2026-12-01T14:20:27.416Z"
+    },
+    {
+      "id": "013b64db-5503-42ed-be87-4aaded4b15b2",
+      "author": "@computer",
+      "text": "Daily status — Monday, November 30, 2026",
+      "createdAt": "2026-11-30T13:32:40.271Z"
+    },
+    {
+      "id": "006d49ca-e1c7-452b-bdfe-adae3eca100a",
+      "author": "@computer",
+      "text": "Daily status — Sunday, November 29, 2026",
+      "createdAt": "2026-11-29T14:52:39.595Z"
+    },
+    {
+      "id": "1292eb7b-9dcf-4ca4-8592-e77d5dfc2ab8",
+      "author": "@computer",
+      "text": "Daily status — Saturday, November 28, 2026",
+      "createdAt": "2026-11-28T00:04:02.732Z"
+    },
+    {
+      "id": "626df321-ad80-4429-b330-bec2047a9660",
+      "author": "@computer",
+      "text": "Daily status — Friday, November 27, 2026",
+      "createdAt": "2026-11-27T00:02:02.746Z"
+    },
+    {
+      "id": "510119d6-bced-474d-8bd4-82058051fe59",
+      "author": "@computer",
+      "text": "Daily status — Thursday, November 26, 2026",
+      "createdAt": "2026-11-26T00:01:45.775Z"
+    },
+    {
       "id": "20f753f3-f43e-44f8-a784-a34d9a292cfa",
       "author": "Barry",
       "text": "thanks mark!",
