@@ -1,0 +1,12 @@
+{
+  "urls": [
+    {
+      "url": "./lightwell-api.openapi.json",
+      "name": "LightwellAPI (catalog / Network)"
+    },
+    {
+      "url": "./beacon.openapi.json",
+      "name": "Beacon + Network (content-sources)"
+    }
+  ]
+}

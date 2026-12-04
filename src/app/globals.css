@@ -2,16 +2,19 @@
 
 :root {
   --ink: #132019;
-  --ink-soft: #2a3d32;
+  --ink-soft: #2f4639;
+  --muted: #4a5f55;
   --fog: #e8efe9;
-  --paper: #f4f7f4;
-  --sea: #1f6f5b;
-  --sea-bright: #2a9b7a;
-  --amber: #c47a2c;
-  --alert: #b4412e;
-  --line: rgba(19, 32, 25, 0.12);
-  --glass: rgba(244, 247, 244, 0.72);
-  --shadow: 0 18px 50px rgba(19, 32, 25, 0.12);
+  --paper: #f7faf7;
+  --paper-warm: #f3f6f1;
+  --cream: #faf8f2;
+  --sea: #1a7a63;
+  --sea-bright: #2eb88f;
+  --amber: #d4842a;
+  --alert: #c44732;
+  --line: rgba(19, 32, 25, 0.16);
+  --glass: rgba(247, 250, 247, 0.94);
+  --shadow: 0 18px 50px rgba(19, 32, 25, 0.1);
   --font-display: var(--font-display);
   --font-body: var(--font-body);
 }
@@ -29,22 +32,26 @@
 html,
 body {
   min-height: 100%;
+  background-color: var(--paper);
+  color: var(--ink);
 }
 
 body {
   margin: 0;
   color: var(--ink);
   font-family: var(--font-body), system-ui, sans-serif;
-  background:
-    radial-gradient(1200px 700px at 8% -10%, rgba(42, 155, 122, 0.22), transparent 55%),
-    radial-gradient(900px 600px at 100% 0%, rgba(196, 122, 44, 0.16), transparent 50%),
-    linear-gradient(165deg, #dfe9e2 0%, #f4f7f4 42%, #e7efe8 100%);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(1200px 700px at 8% -10%, rgba(42, 155, 122, 0.14), transparent 55%),
+    radial-gradient(900px 600px at 100% 0%, rgba(196, 122, 44, 0.1), transparent 50%),
+    linear-gradient(165deg, #e8efe9 0%, var(--paper) 42%, #eef3ef 100%);
   background-attachment: fixed;
 }
 
 a {
   color: var(--sea);
   text-decoration: none;
+  font-weight: 550;
 }
 
 a:hover {
@@ -110,8 +117,9 @@ a:hover {
   text-transform: uppercase;
   padding: 0.35rem 0.65rem;
   border-radius: 999px;
-  background: rgba(196, 122, 44, 0.18);
-  color: #7a4a14;
+  background: rgba(212, 132, 42, 0.26);
+  color: #6b3f10;
+  border: 1px solid rgba(212, 132, 42, 0.35);
 }
 
 .btn-primary,
@@ -128,6 +136,7 @@ a:hover {
 .btn-primary {
   background: var(--sea);
   color: #f7fffb;
+  box-shadow: 0 1px 0 rgba(15, 28, 21, 0.12);
 }
 
 .btn-primary:hover {
@@ -137,20 +146,26 @@ a:hover {
 }
 
 .btn-primary:disabled {
-  opacity: 0.5;
+  opacity: 0.58;
   cursor: not-allowed;
   transform: none;
 }
 
 .btn-ghost {
-  background: transparent;
-  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.42);
+  border-color: rgba(19, 32, 25, 0.28);
   color: var(--ink);
 }
 
 .btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(26, 122, 99, 0.45);
   text-decoration: none;
+}
+
+.btn-ghost:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .btn-danger {
@@ -206,8 +221,9 @@ a:hover {
 }
 
 .banner-soft {
-  background: rgba(255, 255, 255, 0.55);
+  background: var(--cream);
   border: 1px solid var(--line);
+  color: var(--ink);
 }
 
 .banner-alert {
@@ -251,9 +267,9 @@ a:hover {
 }
 
 .tab.active {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
+  background: rgba(26, 122, 99, 0.16);
+  color: var(--ink);
+  border-color: rgba(26, 122, 99, 0.45);
 }
 
 .workspace-stack {
@@ -264,11 +280,10 @@ a:hover {
     minmax(0, var(--col-gmail, 42%));
   flex: 1;
   min-height: 0;
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: var(--cream);
+  border: 1px solid rgba(19, 32, 25, 0.12);
   border-radius: 16px;
   box-shadow: var(--shadow);
-  backdrop-filter: blur(14px);
   overflow: hidden;
   animation: paneIn 0.45s ease both;
 }
@@ -306,11 +321,13 @@ a:hover {
 
 .workspace-left-bottom {
   grid-template-columns:
-    minmax(0, var(--col-status, 30%))
+    minmax(0, var(--col-status, 24%))
     6px
-    minmax(0, var(--col-todo, 35%))
+    minmax(0, var(--col-todo, 28%))
     6px
-    minmax(0, var(--col-links, 35%));
+    minmax(0, var(--col-links, 24%))
+    6px
+    minmax(0, var(--col-tools, 24%));
   flex: 1 1 auto;
   min-height: 0;
 }
@@ -325,7 +342,7 @@ a:hover {
   flex-direction: column;
   min-height: 0;
   min-width: 0;
-  background: transparent;
+  background: var(--paper);
   border: none;
   border-radius: 0;
   box-shadow: none;
@@ -401,7 +418,8 @@ a:hover {
 .pane-status,
 .pane-scratch,
 .pane-todo,
-.pane-links {
+.pane-links,
+.pane-tools {
   animation: none;
 }
 
@@ -887,6 +905,8 @@ a:hover {
   justify-content: space-between;
   padding: 0.95rem 1.05rem;
   border-bottom: 1px solid var(--line);
+  background: var(--paper-warm);
+  color: var(--ink);
 }
 
 .pane-head h2 {
@@ -907,20 +927,24 @@ a:hover {
 .pane-head-meta {
   font-family: var(--font-body), system-ui, sans-serif;
   font-size: 0.78rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.01em;
+  color: var(--muted);
 }
 
 .dot {
-  width: 0.55rem;
-  height: 0.55rem;
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
   border-radius: 50%;
-  background: #9aa89f;
+  vertical-align: middle;
+  background: #6b7c72;
+  box-shadow: 0 0 0 2px rgba(19, 32, 25, 0.08);
 }
 
 .dot.on {
   background: var(--sea-bright);
-  box-shadow: 0 0 0 4px rgba(42, 155, 122, 0.18);
+  box-shadow: 0 0 0 4px rgba(46, 184, 143, 0.28);
 }
 
 .pane-body {
@@ -1495,7 +1519,7 @@ a:hover {
 }
 
 .muted {
-  color: var(--ink-soft);
+  color: var(--muted);
   font-size: 0.9rem;
 }
 
@@ -1613,4 +1637,64 @@ a:hover {
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #fff;
+}
+
+
+.tools-body {
+  padding: 12px 14px;
+  overflow: auto;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.tools-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 14px 16px;
+  border: 1px solid rgba(19, 32, 25, 0.14);
+  border-radius: 14px;
+  background: #fffef9;
+  box-shadow: 0 8px 24px rgba(19, 32, 25, 0.06);
+  color: var(--ink);
+}
+
+.tools-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.tools-copy {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.tools-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.tools-error {
+  color: var(--alert);
+  margin: 0;
+  font-weight: 600;
+}
+
+.tools-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.tools-card > p:has(.dot) {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink-soft);
 }

@@ -1,0 +1,13 @@
+FROM docker.io/swaggerapi/swagger-ui:v5.17.14
+
+# Official Lightwell Beacon / Network OpenAPI 3.0 specs (see openapi/SOURCES.md)
+COPY openapi/ /usr/share/nginx/html/openapi/
+
+ENV URLS="[ { url: './openapi/lightwell-api.openapi.json', name: 'LightwellAPI (catalog / Network)' }, { url: './openapi/beacon.openapi.json', name: 'Beacon + Network (content-sources)' } ]"
+ENV URLS_PRIMARY_NAME="LightwellAPI (catalog / Network)"
+ENV VALIDATOR_URL=none
+ENV TRY_IT_OUT_ENABLED=true
+ENV PERSIST_AUTHORIZATION=true
+ENV OAUTH2_REDIRECT_URL=/oauth2-redirect.html
+ENV DISPLAY_REQUEST_DURATION=true
+ENV DOC_EXPANSION=list

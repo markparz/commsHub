@@ -22,6 +22,7 @@ import { ScratchPadPane } from "./ScratchPadPane";
 import { StatusPane } from "./StatusPane";
 import { TodoPane } from "./TodoPane";
 import { QuickLinksPane } from "./QuickLinksPane";
+import { ToolsPane } from "./ToolsPane";
 import { ResizeHandle } from "./ResizeHandle";
 
 type Tab =
@@ -31,7 +32,8 @@ type Tab =
   | "gmail"
   | "status"
   | "todo"
-  | "links";
+  | "links"
+  | "tools";
 
 const MIN_THIRD = 18;
 const MAX_THIRD = 50;
@@ -209,7 +211,7 @@ export function CommsPanel() {
         <div className="brand-block">
           <p className="brand">Comms Hub</p>
           <p className="tagline">
-            Scratch, Slack, Calendar, Gmail, Status, To Do &amp; Quick Links
+            Scratch, Slack, Calendar, Gmail, Status, To Do, Links &amp; Tools
           </p>
         </div>
         <div className="top-actions">
@@ -257,6 +259,7 @@ export function CommsPanel() {
             ["status", "Status"],
             ["todo", "To Do"],
             ["links", "Links"],
+            ["tools", "Tools"],
           ] as const
         ).map(([id, label]) => (
           <button
@@ -371,7 +374,8 @@ export function CommsPanel() {
               {
                 "--col-status": `${statusShare}%`,
                 "--col-todo": `${todoShare}%`,
-                "--col-links": `${linksPct}%`,
+                "--col-links": `${Math.max(18, linksPct - 10)}%`,
+                "--col-tools": `22%`,
               } as CSSProperties
             }
           >
@@ -434,6 +438,26 @@ export function CommsPanel() {
                 <span className="dot on" />
               </header>
               <QuickLinksPane />
+            </section>
+
+            <ResizeHandle
+              orientation="vertical"
+              label="Resize Quick Links and Tools"
+              onDrag={() => {}}
+            />
+
+            <section
+              className={
+                mobileTab === "tools"
+                  ? "pane pane-tools show"
+                  : "pane pane-tools"
+              }
+            >
+              <header className="pane-head">
+                <h2>Tools</h2>
+                <span className="dot on" />
+              </header>
+              <ToolsPane />
             </section>
           </main>
         </div>
