@@ -11,7 +11,6 @@ import type { AuthStatus, CalendarEvent } from "@/lib/types";
 import { useMeetingAlerts } from "@/hooks/useMeetingAlerts";
 import { usePersistedNumber } from "@/hooks/usePersistedNumber";
 import { MeetingBanner } from "./MeetingBanner";
-import { SlackPane } from "./SlackPane";
 import {
   GmailPane,
   type FocusMailRequest,
@@ -27,7 +26,6 @@ import { ResizeHandle } from "./ResizeHandle";
 
 type Tab =
   | "scratch"
-  | "slack"
   | "calendar"
   | "gmail"
   | "status"
@@ -37,6 +35,8 @@ type Tab =
 
 const MIN_THIRD = 18;
 const MAX_THIRD = 50;
+const MIN_HALF = 28;
+const MAX_HALF = 72;
 const MIN_LEFT = 35;
 const MAX_LEFT = 75;
 const MIN_ROW = 28;
@@ -49,7 +49,7 @@ function clamp(n: number, min: number, max: number) {
 export function CommsPanel() {
   const [status, setStatus] = useState<AuthStatus | null>(null);
   const [events, setEvents] = useState<CalendarEvent[]>([]);
-  const [mobileTab, setMobileTab] = useState<Tab>("slack");
+  const [mobileTab, setMobileTab] = useState<Tab>("scratch");
   const [focusMail, setFocusMail] = useState<FocusMailRequest | null>(null);
   const [mailCounts, setMailCounts] = useState<GmailInboxCounts | null>(null);
   const [todoCount, setTodoCount] = useState(0);
@@ -81,12 +81,8 @@ export function CommsPanel() {
 
   const [leftPct, setLeftPct] = usePersistedNumber("comms-hub-col-left", 58);
   const [scratchPct, setScratchPct] = usePersistedNumber(
-    "comms-hub-col-scratch-top",
-    30,
-  );
-  const [slackPct, setSlackPct] = usePersistedNumber(
-    "comms-hub-col-slack-top",
-    35,
+    "comms-hub-col-scratch-top-v2",
+    45,
   );
   const [statusPct, setStatusPct] = usePersistedNumber(
     "comms-hub-col-status-v2",
@@ -98,13 +94,8 @@ export function CommsPanel() {
     55,
   );
 
-  const scratchShare = clamp(scratchPct, MIN_THIRD, MAX_THIRD);
-  const slackShare = clamp(
-    Math.min(slackPct, 100 - MIN_THIRD - scratchShare),
-    MIN_THIRD,
-    MAX_THIRD,
-  );
-  const calendarPct = Math.max(MIN_THIRD, 100 - scratchShare - slackShare);
+  const scratchShare = clamp(scratchPct, MIN_HALF, MAX_HALF);
+  const calendarPct = Math.max(MIN_HALF, 100 - scratchShare);
   const statusShare = clamp(statusPct, MIN_THIRD, MAX_THIRD);
   const todoShare = clamp(
     Math.min(todoPct, 100 - MIN_THIRD - statusShare),
@@ -136,34 +127,13 @@ export function CommsPanel() {
     [setLeftPct],
   );
 
-  const dragScratchSlack = useCallback(
+  const dragScratchCalendar = useCallback(
     (deltaPx: number) => {
       const width = topLeftRef.current?.clientWidth || 1;
       const deltaPct = (deltaPx / width) * 100;
-      setScratchPct((prev) => {
-        let next = clamp(prev + deltaPct, MIN_THIRD, MAX_THIRD);
-        if (next + slackPct > 100 - MIN_THIRD) {
-          next = 100 - MIN_THIRD - slackPct;
-        }
-        return next;
-      });
+      setScratchPct((prev) => clamp(prev + deltaPct, MIN_HALF, MAX_HALF));
     },
-    [setScratchPct, slackPct],
-  );
-
-  const dragSlackCalendar = useCallback(
-    (deltaPx: number) => {
-      const width = topLeftRef.current?.clientWidth || 1;
-      const deltaPct = (deltaPx / width) * 100;
-      setSlackPct((prev) => {
-        let next = clamp(prev + deltaPct, MIN_THIRD, MAX_THIRD);
-        if (scratchPct + next > 100 - MIN_THIRD) {
-          next = 100 - MIN_THIRD - scratchPct;
-        }
-        return next;
-      });
-    },
-    [setSlackPct, scratchPct],
+    [setScratchPct],
   );
 
   const dragStatusTodo = useCallback(
@@ -211,22 +181,17 @@ export function CommsPanel() {
         <div className="brand-block">
           <p className="brand">Comms Hub</p>
           <p className="tagline">
-            Scratch, Slack, Calendar, Gmail, Status, To Do, Links &amp; Tools
+            Scratch, Calendar, Gmail, Status, To Do, Links &amp; Tools
           </p>
         </div>
         <div className="top-actions">
           {status?.demo && <span className="pill">Demo mode</span>}
-          {!status?.slack && (
-            <a className="btn-ghost" href="/api/auth/slack">
-              Connect Slack
-            </a>
-          )}
           {!status?.google && (
             <a className="btn-ghost" href="/api/auth/google">
               Connect Google
             </a>
           )}
-          {(status?.slack || status?.google) && !status?.demo && (
+          {status?.google && !status?.demo && (
             <button
               type="button"
               className="btn-ghost"
@@ -253,7 +218,6 @@ export function CommsPanel() {
         {(
           [
             ["scratch", "Scratch"],
-            ["slack", "Slack"],
             ["calendar", "Calendar"],
             ["gmail", "Gmail"],
             ["status", "Status"],
@@ -298,7 +262,6 @@ export function CommsPanel() {
             style={
               {
                 "--col-scratch": `${scratchShare}%`,
-                "--col-slack": `${slackShare}%`,
                 "--col-calendar": `${calendarPct}%`,
               } as CSSProperties
             }
@@ -319,28 +282,8 @@ export function CommsPanel() {
 
             <ResizeHandle
               orientation="vertical"
-              label="Resize Scratch and Slack"
-              onDrag={dragScratchSlack}
-            />
-
-            <section
-              className={
-                mobileTab === "slack"
-                  ? "pane pane-slack show"
-                  : "pane pane-slack"
-              }
-            >
-              <header className="pane-head">
-                <h2>Slack</h2>
-                <span className={status?.slack ? "dot on" : "dot"} />
-              </header>
-              <SlackPane connected={Boolean(status?.slack)} />
-            </section>
-
-            <ResizeHandle
-              orientation="vertical"
-              label="Resize Slack and Calendar"
-              onDrag={dragSlackCalendar}
+              label="Resize Scratch and Calendar"
+              onDrag={dragScratchCalendar}
             />
 
             <section

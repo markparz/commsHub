@@ -310,11 +310,9 @@ a:hover {
 
 .workspace-left-top {
   grid-template-columns:
-    minmax(0, var(--col-scratch, 30%))
+    minmax(0, var(--col-scratch, 45%))
     6px
-    minmax(0, var(--col-slack, 35%))
-    6px
-    minmax(0, var(--col-calendar, 35%));
+    minmax(0, var(--col-calendar, 55%));
   flex: 0 0 var(--row-left-top, 55%);
   height: var(--row-left-top, 55%);
 }
@@ -412,7 +410,6 @@ a:hover {
   border-radius: 2px;
 }
 
-.pane-slack,
 .pane-calendar,
 .pane-gmail,
 .pane-status,

@@ -14,7 +14,7 @@ const body = Source_Sans_3({
 
 export const metadata: Metadata = {
   title: "Comms Hub",
-  description: "Slack, Gmail, and Calendar in one panel — with 1-minute meeting alerts.",
+  description: "Gmail, Calendar, Scratch, Status, To Do, Links & Tools — with 1-minute meeting alerts.",
 };
 
 export default function RootLayout({
