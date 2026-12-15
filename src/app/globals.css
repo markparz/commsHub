@@ -1638,6 +1638,9 @@ a:hover {
 
 
 .tools-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
   padding: 12px 14px;
   overflow: auto;
   background: var(--cream);
